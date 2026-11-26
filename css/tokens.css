@@ -1,0 +1,88 @@
+/* ============================================================
+   CareerHub Design Tokens
+   Principle: quiet, trustworthy SaaS surface. Blue = your actions.
+   Violet = AI touched something. Never mix the two signals.
+   ============================================================ */
+
+:root {
+  /* --- Color: surfaces --- */
+  --bg: #FAFBFC;
+  --surface: #FFFFFF;
+  --surface-soft: #F3F5F8;
+  --surface-sunken: #EEF1F5;
+  --border: #E2E6ED;
+  --border-strong: #CBD2DE;
+
+  /* --- Color: text --- */
+  --ink: #101728;
+  --ink-soft: #47516A;
+  --ink-faint: #7C8598;
+  --ink-on-accent: #FFFFFF;
+
+  /* --- Color: primary accent (user actions) --- */
+  --accent: #3452E1;
+  --accent-hover: #2C46C7;
+  --accent-active: #2439A8;
+  --accent-bg: #EBEFFD;
+  --accent-border: #C6D0F8;
+
+  /* --- Color: AI accent (violet, used only for AI-originated content) --- */
+  --ai: #7C4DFF;
+  --ai-hover: #6C3FEF;
+  --ai-bg: #F3EFFF;
+  --ai-border: #DCCCFF;
+  --ai-ink: #5B2FCC;
+
+  /* --- Color: status --- */
+  --success: #0F8A5F;
+  --success-bg: #E4F6EE;
+  --success-border: #BCE7D3;
+  --warning: #B4750E;
+  --warning-bg: #FBF1DD;
+  --warning-border: #F0D89D;
+  --danger: #C13A2E;
+  --danger-bg: #FBEAE7;
+  --danger-border: #F0C4BC;
+  --info: #2C6ECB;
+  --info-bg: #E9F1FC;
+
+  /* --- Type families --- */
+  --font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* --- Type scale --- */
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 1.875rem;
+  --text-3xl: 2.375rem;
+
+  /* --- Radius --- */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* --- Shadow (used sparingly: modals, popovers, dragged items) --- */
+  --shadow-sm: 0 1px 2px rgba(16, 23, 40, 0.05);
+  --shadow-md: 0 6px 16px -6px rgba(16, 23, 40, 0.14);
+  --shadow-lg: 0 16px 40px -12px rgba(16, 23, 40, 0.22);
+
+  /* --- Layout --- */
+  --sidebar-w: 264px;
+  --sidebar-w-collapsed: 76px;
+  --topbar-h: 64px;
+  --content-max: 1180px;
+
+  /* --- Motion --- */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+}
+
+@media (prefers-color-scheme: dark) {
+  /* Reserved for future dark mode; prototype ships light-only per brief. */
+}

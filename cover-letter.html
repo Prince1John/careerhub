@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cover Letters — CareerHub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/app.css">
+<style>
+  .cl-grid { display:grid; grid-template-columns: 1fr 300px; gap:20px; align-items:start; }
+  @media (max-width: 991.98px) { .cl-grid { grid-template-columns: 1fr; } }
+  #cl-body { min-height: 340px; font-size: var(--text-sm); line-height:1.7; }
+</style>
+</head>
+<body>
+<div id="app-shell-root"><div class="page-content">
+
+  <div class="page-header">
+    <div><h1>Cover Letters</h1><p>Write a focused letter connecting your experience to a specific role.</p></div>
+    <div class="page-header-actions">
+      <button class="btn btn-secondary btn-sm" id="saveLetterBtn"><i class="bi bi-save"></i> Save draft</button>
+      <button class="btn btn-secondary btn-sm" id="copyLetterBtn"><i class="bi bi-clipboard"></i> Copy</button>
+      <button class="btn btn-primary btn-sm" id="downloadLetterBtn"><i class="bi bi-download"></i> PDF</button>
+    </div>
+  </div>
+
+  <div class="cl-grid">
+    <div>
+      <div class="card mb-3">
+        <div class="row g-3">
+          <div class="col-md-6 field-group mb-0"><label class="field-label">Document name</label><input class="form-control" id="cl-name" value="Cover Letter — Product Designer"></div>
+          <div class="col-md-6 field-group mb-0"><label class="field-label">Job title</label><input class="form-control" id="cl-jobtitle" value="Product Designer"></div>
+          <div class="col-md-6 field-group mb-0"><label class="field-label">Company</label><input class="form-control" id="cl-company" value="Solace Health"></div>
+          <div class="col-md-6 field-group mb-0"><label class="field-label">Hiring manager <span class="optional">(optional)</span></label><input class="form-control" id="cl-manager" placeholder="e.g. Jordan Lee"></div>
+          <div class="col-md-6 field-group mb-0">
+            <label class="field-label">Tone</label>
+            <select class="form-select" id="cl-tone"><option value="professional">Professional</option><option value="confident">Confident</option><option value="concise">Concise</option><option value="warm">Warm</option></select>
+          </div>
+          <div class="col-md-6 field-group mb-0">
+            <label class="field-label">Desired length</label>
+            <select class="form-select" id="cl-length"><option value="short">Short (~150 words)</option><option value="medium" selected>Medium (~250 words)</option><option value="long">Long (~350 words)</option></select>
+          </div>
+          <div class="col-12 field-group mb-0"><label class="field-label">Job description</label><textarea class="form-control" id="cl-jd" rows="3" placeholder="Paste the job description to help tailor this letter…"></textarea></div>
+        </div>
+      </div>
+
+      <div class="card mb-3">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h2 class="card-title">Letter</h2>
+          <div class="dropdown">
+            <button class="btn btn-ai-outline btn-sm dropdown-toggle" data-bs-toggle="dropdown"><i class="bi bi-stars"></i> AI writing assistant</button>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="#" id="draftLetterAction">Draft cover letter</a></li>
+              <li><a class="dropdown-item" href="#" id="improveOpeningAction">Improve opening paragraph</a></li>
+              <li><a class="dropdown-item" href="#" id="connectExpAction">Connect experience to job requirements</a></li>
+              <li><a class="dropdown-item" href="#" id="confidentAction">Make tone more confident</a></li>
+              <li><a class="dropdown-item" href="#" id="conciseAction">Make tone more concise</a></li>
+              <li><a class="dropdown-item" href="#" id="improveClosingAction">Improve closing paragraph</a></li>
+              <li><a class="dropdown-item" href="#" id="checkClaimsAction">Check for unsupported claims</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="d-flex justify-content-between text-faint mb-2" style="font-size:12px;">
+          <span id="wordCount">0 words</span>
+          <span class="ai-chip" id="aiAssistedBadge" style="display:none;"><i class="bi bi-stars"></i> AI-assisted</span>
+        </div>
+        <textarea class="form-control" id="cl-body" rows="14"></textarea>
+      </div>
+
+      <div id="clAiResults"></div>
+    </div>
+
+    <div>
+      <div class="card mb-3">
+        <h2 class="card-title mb-2" style="font-size:var(--text-base);">Writing guidance</h2>
+        <ul style="font-size:var(--text-sm); padding-left:18px;">
+          <li class="mb-2">Mention the role and company by name</li>
+          <li class="mb-2">Connect your experience directly to the job</li>
+          <li class="mb-2">Show measurable value only when you can support it</li>
+          <li class="mb-2">Avoid repeating your CV word-for-word</li>
+          <li class="mb-2">End with a clear call to action</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2 class="card-title mb-2" style="font-size:var(--text-base);">Use a document</h2>
+        <label class="field-label">Selected CV/Resume</label>
+        <select class="form-select" id="cl-source-doc">
+          <option>CV — Software Developer</option>
+          <option selected>Resume — Frontend Developer</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+</div></div>
+
+<div class="modal fade" id="genConfirmModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+    <div class="modal-header"><h2 class="modal-title">Generate cover letter</h2><button class="btn-close" data-bs-dismiss="modal"></button></div>
+    <div class="modal-body">
+      <div class="ai-disclaimer"><i class="bi bi-info-circle"></i> AI will use your selected profile and job information. It will not invent qualifications or experience.</div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-ghost" data-bs-dismiss="modal">Cancel</button><button class="btn btn-ai" id="confirmGenerateBtn"><i class="bi bi-stars"></i> Generate</button></div>
+  </div></div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/ai-service.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/cover-letter.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

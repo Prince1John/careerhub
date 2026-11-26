@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resume Builder — CareerHub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/app.css">
+<style>
+  .resume-grid { display:grid; grid-template-columns: 1fr 480px; gap:20px; align-items:start; }
+  @media (max-width: 1099.98px) { .resume-grid { grid-template-columns: 1fr; } }
+  .resume-page { background:#fff; border:1px solid var(--border); border-radius:3px; box-shadow:var(--shadow-md); padding:32px; aspect-ratio:1/1.294; overflow-y:auto; }
+  .resume-page h2 { font-family: var(--font-display); font-size:19px; margin-bottom:2px; }
+  .resume-page .r-role { font-size:12px; color:var(--ink-soft); margin-bottom:12px; }
+  .resume-page .r-section { font-size:11px; text-transform:uppercase; letter-spacing:0.05em; font-weight:800; color:var(--accent); margin:14px 0 6px; }
+  .resume-page .r-entry-title { font-size:12.5px; font-weight:700; }
+  .resume-page ul { padding-left:16px; } .resume-page li { font-size:11.5px; margin-bottom:4px; }
+</style>
+</head>
+<body>
+<div id="app-shell-root"><div class="page-content">
+
+  <div class="page-header">
+    <div><h1>Resume Builder</h1><p>A shorter, job-focused document built from your Career Profile.</p></div>
+  </div>
+
+  <div class="ai-disclaimer mb-4"><i class="bi bi-info-circle"></i> Resumes work best when tailored to a specific role — update the target role and selections below for each application.</div>
+
+  <div class="resume-grid">
+    <div>
+      <div class="card mb-3">
+        <div class="row g-3">
+          <div class="col-md-6 field-group mb-0"><label class="field-label">Resume title</label><input class="form-control" id="r-name" value="Resume — Frontend Developer"></div>
+          <div class="col-md-6 field-group mb-0"><label class="field-label">Target role</label><input class="form-control" id="r-role" value="Frontend Developer"></div>
+        </div>
+      </div>
+
+      <div class="card mb-3">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h2 class="card-title">Summary</h2>
+          <button class="btn btn-ai-outline btn-sm" id="genSummaryBtn"><i class="bi bi-stars"></i> Generate from profile</button>
+        </div>
+        <textarea class="form-control" id="r-summary" rows="4"></textarea>
+      </div>
+
+      <div class="card mb-3">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h2 class="card-title">Select experience</h2>
+          <button class="btn btn-ai-outline btn-sm" id="recommendExpBtn"><i class="bi bi-stars"></i> Recommend priority</button>
+        </div>
+        <div id="expSelectList"></div>
+      </div>
+
+      <div class="card mb-3">
+        <h2 class="card-title mb-2">Select skills</h2>
+        <div id="skillSelectList" class="d-flex flex-wrap gap-2"></div>
+      </div>
+
+      <div class="card mb-3">
+        <h2 class="card-title mb-2">Select projects</h2>
+        <div id="projectSelectList"></div>
+      </div>
+
+      <div class="card">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h2 class="card-title">AI review</h2>
+        </div>
+        <div class="d-flex gap-2 flex-wrap mb-2">
+          <button class="btn btn-ai" id="tailorResumeBtn"><i class="bi bi-magic"></i> Tailor to a job description</button>
+          <button class="btn btn-ai-outline" id="reviewConsistencyBtn"><i class="bi bi-stars"></i> Review for consistency</button>
+        </div>
+        <div id="resumeAiResults"></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="text-faint" style="font-size:12px; font-weight:700;">LIVE PREVIEW</span>
+        <div class="d-flex gap-2">
+          <button class="btn btn-secondary btn-sm" id="saveResumeBtn"><i class="bi bi-save"></i> Save draft</button>
+          <button class="btn btn-primary btn-sm" id="downloadResumeBtn"><i class="bi bi-download"></i> PDF</button>
+        </div>
+      </div>
+      <div class="resume-page" id="resumePage"></div>
+    </div>
+  </div>
+
+</div></div>
+
+<div class="modal fade" id="aiReviewModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered"><div class="modal-content">
+    <div class="modal-header"><h2 class="modal-title"><i class="bi bi-stars" style="color:var(--ai)"></i> AI suggestion</h2><button class="btn-close" data-bs-dismiss="modal"></button></div>
+    <div class="modal-body" id="aiReviewModalBody"></div>
+    <div class="modal-footer"><div class="ai-disclaimer flex-grow-1"><i class="bi bi-info-circle"></i><span>AI suggestions are based on your information. Review all content before using it in an application.</span></div></div>
+  </div></div>
+</div>
+
+<div class="modal fade" id="jdModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+    <div class="modal-header"><h2 class="modal-title">Paste job description</h2><button class="btn-close" data-bs-dismiss="modal"></button></div>
+    <div class="modal-body"><textarea class="form-control" id="jdModalInput" rows="6"></textarea></div>
+    <div class="modal-footer"><button class="btn btn-primary" id="jdModalGoBtn">Analyze</button></div>
+  </div></div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/ai-service.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/resume-builder.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

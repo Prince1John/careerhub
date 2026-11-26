@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Career Profile — CareerHub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app-shell-root"><div class="page-content has-mobile-bar">
+
+  <div class="card mb-4">
+    <div class="d-flex flex-wrap align-items-center gap-3">
+      <span class="avatar lg" id="profileAvatar">AM</span>
+      <div class="flex-grow-1">
+        <h1 style="font-size:1.4rem;" id="profileName">Alex Morgan</h1>
+        <div class="text-soft" id="profileTitleLine">Frontend Developer · Nairobi, Kenya</div>
+      </div>
+      <div class="text-center" style="min-width:120px;">
+        <div class="progress-track" style="margin-bottom:6px;"><div class="progress-fill" id="profileProgressFill" style="width:0%"></div></div>
+        <span class="text-faint" style="font-size:12px; font-weight:700;"><span id="profileProgressPct">0</span>% complete</span>
+      </div>
+      <div class="d-flex gap-2">
+        <button class="btn btn-secondary" id="editHeaderBtn"><i class="bi bi-pencil"></i> Edit profile</button>
+        <button class="btn btn-ai-outline" id="improveProfileAiBtn"><i class="bi bi-stars"></i> Improve profile with AI</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-lg-9">
+      <div class="pill-tabs mb-4" id="profileTabs">
+        <button class="pill-tab active" data-tab="personal">Personal</button>
+        <button class="pill-tab" data-tab="summary">Summary</button>
+        <button class="pill-tab" data-tab="experience">Experience</button>
+        <button class="pill-tab" data-tab="education">Education</button>
+        <button class="pill-tab" data-tab="skills">Skills</button>
+        <button class="pill-tab" data-tab="projects">Projects</button>
+        <button class="pill-tab" data-tab="certifications">Certifications</button>
+        <button class="pill-tab" data-tab="languages">Languages</button>
+        <button class="pill-tab" data-tab="links">Links</button>
+        <button class="pill-tab" data-tab="references">References</button>
+      </div>
+
+      <div id="tabContent"></div>
+    </div>
+
+    <div class="col-lg-3">
+      <div class="card mb-3">
+        <h2 class="card-title mb-2" style="font-size:var(--text-base);">What's missing</h2>
+        <div id="missingList" class="d-flex flex-column gap-2" style="font-size:var(--text-sm);"></div>
+        <div class="ai-disclaimer mt-3">
+          <i class="bi bi-info-circle"></i>
+          <span>Completing these sections may improve the quality of your CV and ATS analysis.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div></div>
+
+<!-- AI Review Modal -->
+<div class="modal fade" id="aiReviewModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title"><i class="bi bi-stars text-ai" style="color:var(--ai)"></i> AI suggestion</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="aiReviewModalBody"></div>
+      <div class="modal-footer">
+        <div class="ai-disclaimer flex-grow-1"><i class="bi bi-info-circle"></i><span id="aiModalDisclaimer">AI suggestions are based on your information. Review all content before using it in an application.</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Generic entry edit modal (experience/education/etc.) -->
+<div class="modal fade" id="entryModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title" id="entryModalTitle">Edit entry</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="entryModalBody"></div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn btn-primary" id="entryModalSaveBtn">Save changes</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mobile-action-bar enabled">
+  <button class="btn btn-secondary flex-grow-1" id="mobileEditBtn"><i class="bi bi-pencil"></i> Edit</button>
+  <button class="btn btn-ai flex-grow-1" onclick="Shell.openAiPanel()"><i class="bi bi-stars"></i> Ask AI</button>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/ai-service.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/profile.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

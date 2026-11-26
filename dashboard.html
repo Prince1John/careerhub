@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — CareerHub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<div id="app-shell-root"><div class="page-content">
+
+  <div class="page-header">
+    <div>
+      <h1 id="greeting">Good morning, Alex</h1>
+      <p>Here's where your job search stands today.</p>
+    </div>
+    <div class="page-header-actions">
+      <button class="btn btn-ai-outline" id="askAiWhatNextBtn"><i class="bi bi-stars"></i> Ask AI what to work on next</button>
+      <button class="btn btn-secondary" onclick="location.href='profile.html'"><i class="bi bi-person-badge"></i> Complete profile</button>
+      <button class="btn btn-primary" onclick="location.href='cv-builder.html'"><i class="bi bi-plus-lg"></i> Create a document</button>
+    </div>
+  </div>
+
+  <!-- Metric cards -->
+  <div class="row g-3 mb-4">
+    <div class="col-6 col-lg"><div class="metric-card">
+      <div class="metric-top"><div class="metric-icon"><i class="bi bi-person-check"></i></div><span class="metric-trend up" id="profileTrend"></span></div>
+      <div><div class="metric-value" id="profileCompletionValue">—%</div><div class="metric-label">Profile completion</div></div>
+      <div class="metric-sub">Keep going to unlock better AI suggestions</div>
+      <a class="metric-action" href="profile.html">Complete profile</a>
+    </div></div>
+    <div class="col-6 col-lg"><div class="metric-card">
+      <div class="metric-top"><div class="metric-icon success"><i class="bi bi-file-earmark-text"></i></div></div>
+      <div><div class="metric-value" id="docsCount">0</div><div class="metric-label">Documents created</div></div>
+      <div class="metric-sub" id="docsSub">CV, resume &amp; cover letters</div>
+      <a class="metric-action" href="cv-builder.html">New document</a>
+    </div></div>
+    <div class="col-6 col-lg"><div class="metric-card">
+      <div class="metric-top"><div class="metric-icon"><i class="bi bi-briefcase"></i></div></div>
+      <div><div class="metric-value" id="appsCount">0</div><div class="metric-label">Applications tracked</div></div>
+      <div class="metric-sub" id="appsSub">—</div>
+      <a class="metric-action" href="applications.html">View applications</a>
+    </div></div>
+    <div class="col-6 col-lg"><div class="metric-card">
+      <div class="metric-top"><div class="metric-icon warning"><i class="bi bi-calendar-event"></i></div></div>
+      <div><div class="metric-value" id="interviewsCount">0</div><div class="metric-label">Upcoming interviews</div></div>
+      <div class="metric-sub" id="interviewsSub">—</div>
+      <a class="metric-action" href="interview-prep.html">Prepare now</a>
+    </div></div>
+    <div class="col-6 col-lg"><div class="metric-card">
+      <div class="metric-top"><div class="metric-icon ai"><i class="bi bi-stars"></i></div></div>
+      <div><div class="metric-value">4</div><div class="metric-label">AI suggestions available</div></div>
+      <div class="metric-sub">Based on your current profile</div>
+      <a class="metric-action" id="viewAiSuggestionsLink" href="profile.html">Review suggestions</a>
+    </div></div>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-lg-8">
+
+      <!-- Continue working -->
+      <div class="card mb-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h2 class="card-title">Continue working</h2>
+          <a href="cv-builder.html" style="font-size:var(--text-sm); font-weight:700;">View all documents</a>
+        </div>
+        <div id="continueWorkingList" class="d-flex flex-column gap-2"></div>
+      </div>
+
+      <!-- Career progress -->
+      <div class="card mb-4">
+        <h2 class="card-title mb-1">Career progress</h2>
+        <p class="card-subtitle mb-3">Complete these steps to get the most out of CareerHub.</p>
+        <div id="progressChecklist"></div>
+
+        <div class="ai-callout mt-3">
+          <div class="ai-icon"><i class="bi bi-stars"></i></div>
+          <div class="ai-callout-body flex-grow-1">
+            <strong>Suggested next step:</strong> Based on your profile, your next best step is to add two measurable achievements to your work experience.
+            <div class="d-flex gap-2 mt-2 flex-wrap">
+              <button class="btn btn-ai btn-sm" onclick="location.href='profile.html'">Apply suggestion</button>
+              <button class="btn btn-ghost btn-sm" id="askWhyBtn">Ask AI why</button>
+              <button class="btn btn-ghost btn-sm" id="dismissSuggestionBtn">Dismiss</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Application overview -->
+      <div class="card">
+        <h2 class="card-title mb-3">Application overview</h2>
+        <div class="row g-3 mb-3">
+          <div class="col-6 col-md-3"><div class="text-faint" style="font-size:12px;font-weight:700;">TOTAL</div><div style="font-size:1.5rem;font-weight:800;font-family:var(--font-display);" id="statTotal">0</div></div>
+          <div class="col-6 col-md-3"><div class="text-faint" style="font-size:12px;font-weight:700;">INTERVIEWS</div><div style="font-size:1.5rem;font-weight:800;font-family:var(--font-display);color:var(--ai);" id="statInterviews">0</div></div>
+          <div class="col-6 col-md-3"><div class="text-faint" style="font-size:12px;font-weight:700;">OFFERS</div><div style="font-size:1.5rem;font-weight:800;font-family:var(--font-display);color:var(--success);" id="statOffers">0</div></div>
+          <div class="col-6 col-md-3"><div class="text-faint" style="font-size:12px;font-weight:700;">REJECTED</div><div style="font-size:1.5rem;font-weight:800;font-family:var(--font-display);color:var(--danger);" id="statRejected">0</div></div>
+        </div>
+        <div id="statusBarChart" class="d-flex align-items-end gap-3" style="height:120px;"></div>
+      </div>
+
+    </div>
+
+    <div class="col-lg-4">
+      <!-- Upcoming interviews -->
+      <div class="card mb-4">
+        <h2 class="card-title mb-3">Upcoming interviews</h2>
+        <div id="upcomingInterviews"></div>
+      </div>
+
+      <div class="card">
+        <div class="d-flex align-items-center gap-2 mb-2">
+          <i class="bi bi-stars" style="color:var(--ai)"></i>
+          <span class="card-title">Ask AI</span>
+        </div>
+        <p class="card-subtitle mb-3">Get quick guidance without leaving your dashboard.</p>
+        <div class="d-flex flex-column gap-2">
+          <button class="ai-prompt-chip" data-prompt="What should I complete next?">What should I complete next?</button>
+          <button class="ai-prompt-chip" data-prompt="Improve my profile">Improve my profile</button>
+          <button class="ai-prompt-chip" data-prompt="Help me tailor my CV">Help me tailor my CV</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div></div>
+
+<script src="js/data.js"></script>
+<script src="js/ai-service.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
